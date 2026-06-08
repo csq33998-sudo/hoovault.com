@@ -1,0 +1,16 @@
+---
+import type { Article } from "@/data/articles";
+
+type Props = {
+  article: Article;
+};
+
+const { article } = Astro.props;
+---
+
+<article class="article-card">
+  <div class="eyebrow">{article.category} - {article.readingTime}</div>
+  <h3><a href={`/blog/${article.slug}`}>{article.title}</a></h3>
+  <p>{article.description}</p>
+  <a class="text-link" href={`/blog/${article.slug}`}>Read guide</a>
+</article>

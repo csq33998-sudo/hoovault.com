@@ -1,0 +1,783 @@
+---
+import "../styles/global.css";
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
+
+type Props = {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+};
+
+const { title, description, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://hoovault.com");
+const socialImage = new URL("/hoobuy-icon.png", canonical);
+const baseSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Hoobuy Spreadsheet",
+    url: "https://hoovault.com/",
+    description:
+      "Hoobuy spreadsheet directory for MaisonLooks streetwear finds, product categories, shopping guides, and shipping notes.",
+    inLanguage: "en",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Hoovault",
+    url: "https://hoovault.com/",
+    logo: "https://hoovault.com/hoobuy-icon.png",
+  },
+];
+const pageSchema = Array.isArray(schema) ? schema : [schema];
+const structuredData = [...baseSchema, ...pageSchema].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/hoobuy-icon.png" />
+    <link rel="apple-touch-icon" href="/hoobuy-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="top-strip">Daily updated Hoobuy spreadsheet for MaisonLooks finds, QC-style notes, and direct shopping links.</div>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <img src="/hoobuy-icon.png" alt="hoobuy spreadsheet" width="40" height="40" />
+          </span>
+          <span>
+            <strong>Hoobuy Spreadsheet</strong>
+            <small>MaisonLooks streetwear finds</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/finds">Products</a>
+          <a href="/blog">Articles</a>
+          <a href="/shopping">Shopping Guide</a>
+          <a href="/shipping">Shipping Guide</a>
+          <a href="/spreadsheet">Spreadsheet Guide</a>
+        </div>
+        <div class="nav-cta">
+          <LanguageSwitcher />
+          <a class="store-link" href="https://streetstyle.maisonlooks.com/?utm_source=hoovault&utm_medium=nav&utm_campaign=store" rel="nofollow sponsored">Open Store</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div>
+        <strong>Hoobuy Spreadsheet</strong>
+        <p>A MaisonLooks-focused Hoobuy spreadsheet directory for shoes, hoodies, jackets, bags, hats, jerseys, and accessories.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/finds">Browse finds</a>
+        <a href="/blog">Read guides</a>
+        <a href="https://streetstyle.maisonlooks.com/?utm_source=hoovault&utm_medium=footer&utm_campaign=store" rel="nofollow sponsored">Visit store</a>
+      </div>
+    </footer>
+    <script is:inline>
+      (() => {
+        const languages = new Set(["en", "de", "fr", "es", "it", "nl", "pt"]);
+        const skipTags = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "IFRAME", "SVG"]);
+        const attrs = ["placeholder", "aria-label", "alt", "title"];
+        const textNodes = [];
+        const attrNodes = [];
+        const jobs = new Map();
+
+        const dictionary = {
+          de: {
+            "Daily updated Hoobuy spreadsheet for MaisonLooks finds, QC-style notes, and direct shopping links.": "Taeglich aktualisierte Hoobuy Tabelle fuer MaisonLooks-Funde, QC-Notizen und direkte Shop-Links.",
+            "Skip to content": "Zum Inhalt springen",
+            "Hoobuy Spreadsheet": "Hoobuy Tabelle",
+            "MaisonLooks finds": "MaisonLooks Funde",
+            Home: "Startseite",
+            Products: "Produkte",
+            Articles: "Artikel",
+            "Shopping Guide": "Einkaufsratgeber",
+            "Shipping Guide": "Versandratgeber",
+            "Spreadsheet Guide": "Tabellenratgeber",
+            "Open Store": "Shop oeffnen",
+            "Search Finds": "Funde suchen",
+            Search: "Suchen",
+            All: "Alle",
+            Category: "Kategorie",
+            Guides: "Ratgeber",
+            "All products": "Alle Produkte",
+            "Browse by category": "Nach Kategorie stoebern",
+            "Popular categories": "Beliebte Kategorien",
+            "Hot products": "Beliebte Produkte",
+            "Top MaisonLooks finds": "Top MaisonLooks Funde",
+            "View all products": "Alle Produkte ansehen",
+            "View Product": "Produkt ansehen",
+            "Read guide": "Ratgeber lesen",
+            "Browse finds": "Funde ansehen",
+            "Read guides": "Ratgeber lesen",
+            "Visit store": "Shop besuchen",
+            "Shop MaisonLooks": "MaisonLooks shoppen",
+            "Hot Picks": "Bestseller",
+            Multiple: "Mehrere",
+            Daily: "Taeglich",
+            Shoes: "Schuhe",
+            Sneakers: "Sneaker",
+            Hoodies: "Hoodies",
+            Jackets: "Jacken",
+            Pants: "Hosen",
+            "T-Shirt": "T-Shirt",
+            Handbag: "Handtasche",
+            Hat: "Muetze",
+            Belt: "Guertel",
+            Wallet: "Geldboerse",
+            Watch: "Uhr",
+            "Football Jersey": "Fussballtrikot",
+            Shorts: "Shorts",
+            Shipping: "Versand",
+            Tracking: "Sendungsverfolgung",
+            Returns: "Rueckgabe",
+            Spreadsheet: "Tabelle",
+            "Buying Guide": "Kaufratgeber",
+            Alerts: "Benachrichtigungen",
+            QC: "Qualitaetscheck",
+            Research: "Recherche",
+            Wishlist: "Wunschliste",
+            Style: "Style",
+          },
+          fr: {
+            "Daily updated Hoobuy spreadsheet for MaisonLooks finds, QC-style notes, and direct shopping links.": "Tableur Hoobuy mis a jour chaque jour pour les trouvailles MaisonLooks, notes QC et liens directs.",
+            "Skip to content": "Aller au contenu",
+            "Hoobuy Spreadsheet": "Tableur Hoobuy",
+            "MaisonLooks finds": "Trouvailles MaisonLooks",
+            Home: "Accueil",
+            Products: "Produits",
+            Articles: "Articles",
+            "Shopping Guide": "Guide d'achat",
+            "Shipping Guide": "Guide de livraison",
+            "Spreadsheet Guide": "Guide du tableur",
+            "Open Store": "Ouvrir la boutique",
+            "Search Finds": "Rechercher",
+            Search: "Rechercher",
+            All: "Tous",
+            Category: "Categorie",
+            Guides: "Guides",
+            "All products": "Tous les produits",
+            "Browse by category": "Parcourir par categorie",
+            "Popular categories": "Categories populaires",
+            "Hot products": "Produits populaires",
+            "Top MaisonLooks finds": "Meilleures trouvailles MaisonLooks",
+            "View all products": "Voir tous les produits",
+            "View Product": "Voir le produit",
+            "Read guide": "Lire le guide",
+            "Browse finds": "Voir les trouvailles",
+            "Read guides": "Lire les guides",
+            "Visit store": "Visiter la boutique",
+            "Shop MaisonLooks": "Acheter MaisonLooks",
+            "Hot Picks": "Articles tendance",
+            Multiple: "Plusieurs",
+            Daily: "Quotidien",
+            Shoes: "Chaussures",
+            Sneakers: "Baskets",
+            Hoodies: "Sweats a capuche",
+            Jackets: "Vestes",
+            Pants: "Pantalons",
+            "T-Shirt": "T-shirt",
+            Handbag: "Sac",
+            Hat: "Casquette",
+            Belt: "Ceinture",
+            Wallet: "Portefeuille",
+            Watch: "Montre",
+            "Football Jersey": "Maillot de football",
+            Shorts: "Shorts",
+            Shipping: "Livraison",
+            Tracking: "Suivi",
+            Returns: "Retours",
+            Spreadsheet: "Tableur",
+            "Buying Guide": "Guide d'achat",
+            Alerts: "Alertes",
+            QC: "Controle qualite",
+            Research: "Recherche",
+            Wishlist: "Liste d'envies",
+            Style: "Style",
+          },
+          es: {
+            "Daily updated Hoobuy spreadsheet for MaisonLooks finds, QC-style notes, and direct shopping links.": "Hoja Hoobuy actualizada a diario para hallazgos MaisonLooks, notas QC y enlaces directos.",
+            "Skip to content": "Saltar al contenido",
+            "Hoobuy Spreadsheet": "Hoja Hoobuy",
+            "MaisonLooks finds": "Hallazgos MaisonLooks",
+            Home: "Inicio",
+            Products: "Productos",
+            Articles: "Articulos",
+            "Shopping Guide": "Guia de compra",
+            "Shipping Guide": "Guia de envio",
+            "Spreadsheet Guide": "Guia de hoja",
+            "Open Store": "Abrir tienda",
+            "Search Finds": "Buscar",
+            Search: "Buscar",
+            All: "Todo",
+            Category: "Categoria",
+            Guides: "Guias",
+            "All products": "Todos los productos",
+            "Browse by category": "Buscar por categoria",
+            "Popular categories": "Categorias populares",
+            "Hot products": "Productos populares",
+            "Top MaisonLooks finds": "Mejores hallazgos MaisonLooks",
+            "View all products": "Ver todos los productos",
+            "View Product": "Ver producto",
+            "Read guide": "Leer guia",
+            "Browse finds": "Ver hallazgos",
+            "Read guides": "Leer guias",
+            "Visit store": "Visitar tienda",
+            "Shop MaisonLooks": "Comprar MaisonLooks",
+            "Hot Picks": "Mas vendidos",
+            Multiple: "Varias",
+            Daily: "Diario",
+            Shoes: "Zapatos",
+            Sneakers: "Zapatillas",
+            Hoodies: "Sudaderas",
+            Jackets: "Chaquetas",
+            Pants: "Pantalones",
+            "T-Shirt": "Camiseta",
+            Handbag: "Bolso",
+            Hat: "Gorra",
+            Belt: "Cinturon",
+            Wallet: "Cartera",
+            Watch: "Reloj",
+            "Football Jersey": "Camiseta de futbol",
+            Shorts: "Shorts",
+            Shipping: "Envio",
+            Tracking: "Seguimiento",
+            Returns: "Devoluciones",
+            Spreadsheet: "Hoja",
+            "Buying Guide": "Guia de compra",
+            Alerts: "Alertas",
+            QC: "Control de calidad",
+            Research: "Investigacion",
+            Wishlist: "Lista de deseos",
+            Style: "Estilo",
+          },
+          it: {
+            "Daily updated Hoobuy spreadsheet for MaisonLooks finds, QC-style notes, and direct shopping links.": "Foglio Hoobuy aggiornato ogni giorno per trova MaisonLooks, note QC e link diretti.",
+            "Skip to content": "Vai al contenuto",
+            "Hoobuy Spreadsheet": "Foglio Hoobuy",
+            "MaisonLooks finds": "Trova MaisonLooks",
+            Home: "Home",
+            Products: "Prodotti",
+            Articles: "Articoli",
+            "Shopping Guide": "Guida acquisti",
+            "Shipping Guide": "Guida spedizione",
+            "Spreadsheet Guide": "Guida foglio",
+            "Open Store": "Apri negozio",
+            "Search Finds": "Cerca",
+            Search: "Cerca",
+            All: "Tutti",
+            Category: "Categoria",
+            Guides: "Guide",
+            "All products": "Tutti i prodotti",
+            "Browse by category": "Sfoglia per categoria",
+            "Popular categories": "Categorie popolari",
+            "Hot products": "Prodotti popolari",
+            "Top MaisonLooks finds": "Migliori trova MaisonLooks",
+            "View all products": "Vedi tutti i prodotti",
+            "View Product": "Vedi prodotto",
+            "Read guide": "Leggi guida",
+            "Browse finds": "Sfoglia prodotti",
+            "Read guides": "Leggi guide",
+            "Visit store": "Visita negozio",
+            "Shop MaisonLooks": "Acquista MaisonLooks",
+            "Hot Picks": "Piu richiesti",
+            Multiple: "Diverse",
+            Daily: "Ogni giorno",
+            Shoes: "Scarpe",
+            Sneakers: "Sneaker",
+            Hoodies: "Felpe",
+            Jackets: "Giacche",
+            Pants: "Pantaloni",
+            "T-Shirt": "T-shirt",
+            Handbag: "Borsa",
+            Hat: "Cappello",
+            Belt: "Cintura",
+            Wallet: "Portafoglio",
+            Watch: "Orologio",
+            "Football Jersey": "Maglia da calcio",
+            Shorts: "Shorts",
+            Shipping: "Spedizione",
+            Tracking: "Tracciamento",
+            Returns: "Resi",
+            Spreadsheet: "Foglio",
+            "Buying Guide": "Guida acquisti",
+            Alerts: "Avvisi",
+            QC: "Controllo qualita",
+            Research: "Ricerca",
+            Wishlist: "Lista desideri",
+            Style: "Stile",
+          },
+          nl: {
+            "Daily updated Hoobuy spreadsheet for MaisonLooks finds, QC-style notes, and direct shopping links.": "Dagelijks bijgewerkte Hoobuy spreadsheet voor MaisonLooks-vondsten, QC-notities en directe shoplinks.",
+            "Skip to content": "Ga naar inhoud",
+            "Hoobuy Spreadsheet": "Hoobuy spreadsheet",
+            "MaisonLooks finds": "MaisonLooks vondsten",
+            Home: "Home",
+            Products: "Producten",
+            Articles: "Artikelen",
+            "Shopping Guide": "Koopgids",
+            "Shipping Guide": "Verzendgids",
+            "Spreadsheet Guide": "Spreadsheetgids",
+            "Open Store": "Open winkel",
+            "Search Finds": "Zoeken",
+            Search: "Zoeken",
+            All: "Alles",
+            Category: "Categorie",
+            Guides: "Gidsen",
+            "All products": "Alle producten",
+            "Browse by category": "Bladeren per categorie",
+            "Popular categories": "Populaire categorieen",
+            "Hot products": "Populaire producten",
+            "Top MaisonLooks finds": "Beste MaisonLooks vondsten",
+            "View all products": "Bekijk alle producten",
+            "View Product": "Bekijk product",
+            "Read guide": "Lees gids",
+            "Browse finds": "Bekijk vondsten",
+            "Read guides": "Lees gidsen",
+            "Visit store": "Bezoek winkel",
+            "Shop MaisonLooks": "Shop MaisonLooks",
+            "Hot Picks": "Populaire keuzes",
+            Multiple: "Meerdere",
+            Daily: "Dagelijks",
+            Shoes: "Schoenen",
+            Sneakers: "Sneakers",
+            Hoodies: "Hoodies",
+            Jackets: "Jassen",
+            Pants: "Broeken",
+            "T-Shirt": "T-shirt",
+            Handbag: "Handtas",
+            Hat: "Pet",
+            Belt: "Riem",
+            Wallet: "Portemonnee",
+            Watch: "Horloge",
+            "Football Jersey": "Voetbalshirt",
+            Shorts: "Shorts",
+            Shipping: "Verzending",
+            Tracking: "Tracking",
+            Returns: "Retouren",
+            Spreadsheet: "Spreadsheet",
+            "Buying Guide": "Koopgids",
+            Alerts: "Meldingen",
+            QC: "Kwaliteitscheck",
+            Research: "Onderzoek",
+            Wishlist: "Verlanglijst",
+            Style: "Stijl",
+          },
+          pt: {
+            "Daily updated Hoobuy spreadsheet for MaisonLooks finds, QC-style notes, and direct shopping links.": "Planilha Hoobuy atualizada diariamente para achados MaisonLooks, notas QC e links diretos.",
+            "Skip to content": "Ir para o conteudo",
+            "Hoobuy Spreadsheet": "Planilha Hoobuy",
+            "MaisonLooks finds": "Achados MaisonLooks",
+            Home: "Inicio",
+            Products: "Produtos",
+            Articles: "Artigos",
+            "Shopping Guide": "Guia de compras",
+            "Shipping Guide": "Guia de envio",
+            "Spreadsheet Guide": "Guia de planilha",
+            "Open Store": "Abrir loja",
+            "Search Finds": "Pesquisar",
+            Search: "Pesquisar",
+            All: "Todos",
+            Category: "Categoria",
+            Guides: "Guias",
+            "All products": "Todos os produtos",
+            "Browse by category": "Navegar por categoria",
+            "Popular categories": "Categorias populares",
+            "Hot products": "Produtos populares",
+            "Top MaisonLooks finds": "Melhores achados MaisonLooks",
+            "View all products": "Ver todos os produtos",
+            "View Product": "Ver produto",
+            "Read guide": "Ler guia",
+            "Browse finds": "Ver achados",
+            "Read guides": "Ler guias",
+            "Visit store": "Visitar loja",
+            "Shop MaisonLooks": "Comprar MaisonLooks",
+            "Hot Picks": "Mais vendidos",
+            Multiple: "Varias",
+            Daily: "Diario",
+            Shoes: "Tenis",
+            Sneakers: "Tenis",
+            Hoodies: "Moletons",
+            Jackets: "Jaquetas",
+            Pants: "Calcas",
+            "T-Shirt": "Camiseta",
+            Handbag: "Bolsa",
+            Hat: "Bone",
+            Belt: "Cinto",
+            Wallet: "Carteira",
+            Watch: "Relogio",
+            "Football Jersey": "Camisa de futebol",
+            Shorts: "Shorts",
+            Shipping: "Envio",
+            Tracking: "Rastreamento",
+            Returns: "Devolucoes",
+            Spreadsheet: "Planilha",
+            "Buying Guide": "Guia de compras",
+            Alerts: "Alertas",
+            QC: "Controle de qualidade",
+            Research: "Pesquisa",
+            Wishlist: "Lista de desejos",
+            Style: "Estilo",
+          },
+        };
+
+        const fallbackWords = {
+          de: {
+            streetwear: "Streetwear",
+            product: "Produkt",
+            products: "Produkte",
+            shopping: "Einkauf",
+            shipping: "Versand",
+            order: "Bestellung",
+            orders: "Bestellungen",
+            tracking: "Sendungsverfolgung",
+            delivery: "Lieferung",
+            return: "Rueckgabe",
+            returns: "Rueckgaben",
+            category: "Kategorie",
+            categories: "Kategorien",
+            price: "Preis",
+            prices: "Preise",
+            quality: "Qualitaet",
+            spreadsheet: "Tabelle",
+            wishlist: "Wunschliste",
+            shoes: "Schuhe",
+            hoodies: "Hoodies",
+            jackets: "Jacken",
+            pants: "Hosen",
+            bags: "Taschen",
+            hats: "Muetzen",
+            jerseys: "Trikots",
+            accessories: "Accessoires",
+            guide: "Ratgeber",
+            guides: "Ratgeber",
+            find: "Fund",
+            finds: "Funde",
+          },
+          fr: {
+            streetwear: "streetwear",
+            product: "produit",
+            products: "produits",
+            shopping: "achat",
+            shipping: "livraison",
+            order: "commande",
+            orders: "commandes",
+            tracking: "suivi",
+            delivery: "livraison",
+            return: "retour",
+            returns: "retours",
+            category: "categorie",
+            categories: "categories",
+            price: "prix",
+            prices: "prix",
+            quality: "qualite",
+            spreadsheet: "tableur",
+            wishlist: "liste d'envies",
+            shoes: "chaussures",
+            hoodies: "sweats",
+            jackets: "vestes",
+            pants: "pantalons",
+            bags: "sacs",
+            hats: "casquettes",
+            jerseys: "maillots",
+            accessories: "accessoires",
+            guide: "guide",
+            guides: "guides",
+            find: "trouvaille",
+            finds: "trouvailles",
+          },
+          es: {
+            streetwear: "streetwear",
+            product: "producto",
+            products: "productos",
+            shopping: "compra",
+            shipping: "envio",
+            order: "pedido",
+            orders: "pedidos",
+            tracking: "seguimiento",
+            delivery: "entrega",
+            return: "devolucion",
+            returns: "devoluciones",
+            category: "categoria",
+            categories: "categorias",
+            price: "precio",
+            prices: "precios",
+            quality: "calidad",
+            spreadsheet: "hoja",
+            wishlist: "lista de deseos",
+            shoes: "zapatos",
+            hoodies: "sudaderas",
+            jackets: "chaquetas",
+            pants: "pantalones",
+            bags: "bolsos",
+            hats: "gorras",
+            jerseys: "camisetas",
+            accessories: "accesorios",
+            guide: "guia",
+            guides: "guias",
+            find: "hallazgo",
+            finds: "hallazgos",
+          },
+          it: {
+            streetwear: "streetwear",
+            product: "prodotto",
+            products: "prodotti",
+            shopping: "acquisto",
+            shipping: "spedizione",
+            order: "ordine",
+            orders: "ordini",
+            tracking: "tracciamento",
+            delivery: "consegna",
+            return: "reso",
+            returns: "resi",
+            category: "categoria",
+            categories: "categorie",
+            price: "prezzo",
+            prices: "prezzi",
+            quality: "qualita",
+            spreadsheet: "foglio",
+            wishlist: "lista desideri",
+            shoes: "scarpe",
+            hoodies: "felpe",
+            jackets: "giacche",
+            pants: "pantaloni",
+            bags: "borse",
+            hats: "cappelli",
+            jerseys: "maglie",
+            accessories: "accessori",
+            guide: "guida",
+            guides: "guide",
+            find: "trova",
+            finds: "trova",
+          },
+          nl: {
+            streetwear: "streetwear",
+            product: "product",
+            products: "producten",
+            shopping: "shoppen",
+            shipping: "verzending",
+            order: "bestelling",
+            orders: "bestellingen",
+            tracking: "tracking",
+            delivery: "levering",
+            return: "retour",
+            returns: "retouren",
+            category: "categorie",
+            categories: "categorieen",
+            price: "prijs",
+            prices: "prijzen",
+            quality: "kwaliteit",
+            spreadsheet: "spreadsheet",
+            wishlist: "verlanglijst",
+            shoes: "schoenen",
+            hoodies: "hoodies",
+            jackets: "jassen",
+            pants: "broeken",
+            bags: "tassen",
+            hats: "petten",
+            jerseys: "shirts",
+            accessories: "accessoires",
+            guide: "gids",
+            guides: "gidsen",
+            find: "vondst",
+            finds: "vondsten",
+          },
+          pt: {
+            streetwear: "streetwear",
+            product: "produto",
+            products: "produtos",
+            shopping: "compra",
+            shipping: "envio",
+            order: "pedido",
+            orders: "pedidos",
+            tracking: "rastreamento",
+            delivery: "entrega",
+            return: "devolucao",
+            returns: "devolucoes",
+            category: "categoria",
+            categories: "categorias",
+            price: "preco",
+            prices: "precos",
+            quality: "qualidade",
+            spreadsheet: "planilha",
+            wishlist: "lista de desejos",
+            shoes: "tenis",
+            hoodies: "moletons",
+            jackets: "jaquetas",
+            pants: "calcas",
+            bags: "bolsas",
+            hats: "bones",
+            jerseys: "camisas",
+            accessories: "acessorios",
+            guide: "guia",
+            guides: "guias",
+            find: "achado",
+            finds: "achados",
+          },
+        };
+
+        const normalize = (value) => value.replace(/\s+/g, " ").trim();
+        const canTranslate = (value) => /[A-Za-z]/.test(value || "") && normalize(value || "").length > 1;
+        const cacheKey = (lang, value) => `hoovault-i18n:${lang}:${value}`;
+
+        function rememberNodes() {
+          textNodes.length = 0;
+          attrNodes.length = 0;
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+              const parent = node.parentElement;
+              if (!parent || skipTags.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+              return canTranslate(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            },
+          });
+          let node = walker.nextNode();
+          while (node) {
+            node.__hoovaultOriginal = node.__hoovaultOriginal || node.nodeValue;
+            textNodes.push(node);
+            node = walker.nextNode();
+          }
+
+          document.body.querySelectorAll("*").forEach((element) => {
+            if (skipTags.has(element.tagName)) return;
+            attrs.forEach((attr) => {
+              const value = element.getAttribute(attr);
+              if (!canTranslate(value)) return;
+              const key = `hoovaultOriginal${attr.replace("-", "")}`;
+              element.dataset[key] = element.dataset[key] || value;
+              attrNodes.push({ element, attr, key });
+            });
+          });
+        }
+
+        function localTranslate(value, lang) {
+          if (lang === "en") return value;
+          const dict = dictionary[lang] || {};
+          const clean = normalize(value || "");
+          if (dict[clean]) return value.replace(clean, dict[clean]);
+          let next = value;
+          Object.keys(dict)
+            .sort((a, b) => b.length - a.length)
+            .forEach((key) => {
+              next = next.replaceAll(key, dict[key]);
+            });
+          Object.entries(fallbackWords[lang] || {}).forEach(([key, replacement]) => {
+            next = next.replace(new RegExp(`\\b${key}\\b`, "gi"), replacement);
+          });
+          return next;
+        }
+
+        async function remoteTranslate(value, lang) {
+          const clean = normalize(value || "");
+          if (!clean || lang === "en") return value;
+          const key = cacheKey(lang, clean);
+          const cached = localStorage.getItem(key);
+          if (cached) return value.replace(clean, cached);
+          if (jobs.has(key)) return jobs.get(key);
+
+          const url = new URL("https://translate.googleapis.com/translate_a/single");
+          url.searchParams.set("client", "gtx");
+          url.searchParams.set("sl", "en");
+          url.searchParams.set("tl", lang);
+          url.searchParams.set("dt", "t");
+          url.searchParams.set("q", clean);
+
+          const job = fetch(url.toString())
+            .then((response) => (response.ok ? response.json() : null))
+            .then((payload) => {
+              const translated = Array.isArray(payload?.[0])
+                ? payload[0].map((part) => part?.[0] || "").join("")
+                : "";
+              if (!translated) return localTranslate(value, lang);
+              localStorage.setItem(key, translated);
+              return value.replace(clean, translated);
+            })
+            .catch(() => localTranslate(value, lang))
+            .finally(() => jobs.delete(key));
+          jobs.set(key, job);
+          return job;
+        }
+
+        function syncSwitcher(lang) {
+          document.querySelectorAll("[data-language-select]").forEach((select) => {
+            select.value = lang;
+          });
+        }
+
+        function applyImmediate(lang) {
+          textNodes.forEach((node) => {
+            const original = node.__hoovaultOriginal || node.nodeValue;
+            node.nodeValue = localTranslate(original, lang);
+          });
+          attrNodes.forEach(({ element, attr, key }) => {
+            const original = element.dataset[key] || element.getAttribute(attr);
+            element.setAttribute(attr, localTranslate(original, lang));
+          });
+        }
+
+        async function applyRemote(lang) {
+          if (lang === "en") return;
+          for (const node of textNodes) {
+            const original = node.__hoovaultOriginal || "";
+            if (normalize(localTranslate(original, lang)) !== normalize(original)) continue;
+            const translated = await remoteTranslate(original, lang);
+            if (document.documentElement.dataset.langApplied === lang) node.nodeValue = translated;
+          }
+          for (const item of attrNodes) {
+            const original = item.element.dataset[item.key] || "";
+            if (normalize(localTranslate(original, lang)) !== normalize(original)) continue;
+            const translated = await remoteTranslate(original, lang);
+            if (document.documentElement.dataset.langApplied === lang) item.element.setAttribute(item.attr, translated);
+          }
+        }
+
+        function applyLanguage(lang) {
+          const nextLang = languages.has(lang) ? lang : "en";
+          rememberNodes();
+          document.documentElement.lang = nextLang;
+          document.documentElement.dataset.langApplied = nextLang;
+          localStorage.setItem("hoovault-language", nextLang);
+          syncSwitcher(nextLang);
+          applyImmediate(nextLang);
+          applyRemote(nextLang);
+        }
+
+        function initLanguageSwitcher() {
+          document.querySelectorAll("[data-language-select]").forEach((select) => {
+            select.addEventListener("change", () => applyLanguage(select.value || "en"));
+          });
+          window.hoovaultSetLanguage = applyLanguage;
+          applyLanguage(localStorage.getItem("hoovault-language") || "en");
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initLanguageSwitcher);
+        } else {
+          initLanguageSwitcher();
+        }
+      })();
+    </script>
+  </body>
+</html>

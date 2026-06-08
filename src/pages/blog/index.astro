@@ -1,0 +1,17 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
+import { articles } from "@/data/articles";
+---
+
+<BaseLayout title="Articles | Hoobuy Spreadsheet Shopping Guides" description="Read Hoobuy spreadsheet shopping articles for MaisonLooks streetwear finds, including quality checks, sizing, shipping, returns, wishlists, and outfit planning.">
+  <section class="page-title">
+    <p class="eyebrow">Guides</p>
+    <h1>Hoobuy spreadsheet shopping articles</h1>
+    <p>Practical articles shaped by common spreadsheet-find questions, rewritten for MaisonLooks shoppers.</p>
+  </section>
+
+  <section class="article-grid">
+    {articles.map((article) => <ArticleCard article={article} />)}
+  </section>
+</BaseLayout>

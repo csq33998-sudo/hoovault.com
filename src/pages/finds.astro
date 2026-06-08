@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import { categories } from "@/data/categories";
+import { products } from "@/data/products";
+---
+
+<BaseLayout title="All Products | Hoobuy Spreadsheet MaisonLooks Finds" description="Filter the Hoobuy spreadsheet for MaisonLooks streetwear products by sneakers, hoodies, jackets, pants, tees, bags, football jerseys, and accessories.">
+  <section class="page-title">
+    <p class="eyebrow">Hoobuy spreadsheet</p>
+    <h1>All MaisonLooks products</h1>
+    <p>Browse the full Hoobuy product sheet for MaisonLooks finds. Every item has a category, price, product image, notes, and a tracked store link.</p>
+  </section>
+
+  <form class="search-panel narrow store-search" action="https://streetstyle.maisonlooks.com/en/search" method="get" target="_blank" rel="noopener noreferrer" aria-label="Search products">
+    <input type="search" name="q" placeholder="Search by product, category, or tag..." />
+    <button type="submit">Search</button>
+  </form>
+
+  <section class="filter-strip" aria-label="Category filters">
+    <a href="/finds">All</a>
+    {categories.map((category) => <a href={`/category/${category.slug}`}>{category.name}</a>)}
+  </section>
+
+  <section class="product-grid wide sheet-grid">
+    {products.map((product) => <ProductCard product={product} />)}
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>(".store-search").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const query = String(data.get("q") ?? "").trim();
+      const url = new URL("https://streetstyle.maisonlooks.com/en/search");
+      if (query) {
+        url.searchParams.set("q", query);
+      }
+      window.open(url.toString(), "_blank", "noopener,noreferrer");
+    });
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+const languages = [
+  { code: "en", label: "English", short: "EN" },
+  { code: "de", label: "Deutsch", short: "DE" },
+  { code: "fr", label: "Francais", short: "FR" },
+  { code: "es", label: "Espanol", short: "ES" },
+  { code: "it", label: "Italiano", short: "IT" },
+  { code: "nl", label: "Nederlands", short: "NL" },
+  { code: "pt", label: "Portugues", short: "PT" },
+];
+---
+
+<label class="language-switcher" aria-label="Choose language">
+  <select class="language-select" data-language-select>
+    {languages.map((language) => (
+      <option value={language.code}>{language.label} ({language.short})</option>
+    ))}
+  </select>
+</label>

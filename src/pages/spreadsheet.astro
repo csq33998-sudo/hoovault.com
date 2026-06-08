@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
+import { articles } from "@/data/articles";
+
+const spreadsheetArticles = articles.filter((article) =>
+  ["Spreadsheet", "Buying Guide", "Alerts", "Wishlist", "Research", "QC"].includes(article.category),
+);
+
+const spreadsheetSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Hoobuy Spreadsheet Guide",
+  url: "https://hoovault.com/spreadsheet",
+  description:
+    "Guide page for using a Hoobuy spreadsheet to organize MaisonLooks product finds, prices, categories, quality notes, wishlists, and shopping decisions.",
+};
+---
+
+<BaseLayout title="Hoobuy Spreadsheet Guide | MaisonLooks Product Sheet" description="Hoobuy spreadsheet guide for MaisonLooks product finds, categories, prices, wishlist tracking, alerts, sizing notes, quality checks, and better buying decisions." schema={spreadsheetSchema}>
+  <section class="page-title">
+    <p class="eyebrow">Hoobuy Spreadsheet Guide</p>
+    <h1>Hoobuy spreadsheet for MaisonLooks product finds</h1>
+    <p>This Hoobuy spreadsheet guide explains how to organize MaisonLooks finds by product URL, category, price, image, sizing notes, quality checks, wishlist status, and buying priority.</p>
+  </section>
+
+  <section class="trust-band">
+    <div>
+      <strong>Product columns</strong>
+      <p>Track product name, category, price, image URL, MaisonLooks link, update date, and short shopping notes.</p>
+    </div>
+    <div>
+      <strong>Buying decisions</strong>
+      <p>Compare shoes, hoodies, jackets, pants, bags, jerseys, and accessories before moving a find into your cart.</p>
+    </div>
+    <div>
+      <strong>Search intent</strong>
+      <p>The page is written for shoppers looking for a Hoobuy spreadsheet, Hoobuy finds list, or streetwear product sheet.</p>
+    </div>
+  </section>
+
+  <section class="article-grid">
+    {spreadsheetArticles.map((article) => <ArticleCard article={article} />)}
+  </section>
+</BaseLayout>

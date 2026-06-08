@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { articles, getArticleBySlug } from "@/data/articles";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+  }));
+}
+
+const article = getArticleBySlug(Astro.params.slug ?? "");
+
+const articleSchema = article
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.title,
+      description: article.description,
+      datePublished: article.date,
+      dateModified: article.date,
+      author: {
+        "@type": "Organization",
+        name: "Hoovault",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Hoovault",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://hoovault.com/hoobuy-icon.png",
+        },
+      },
+      mainEntityOfPage: `https://hoovault.com/blog/${article.slug}`,
+    }
+  : undefined;
+---
+
+<BaseLayout title={`${article?.title ?? "Guide"} | Hoobuy Spreadsheet`} description={article?.description ?? "Hoobuy spreadsheet guide for MaisonLooks streetwear shoppers."} schema={articleSchema}>
+  <article class="article-page">
+    <p class="eyebrow">{article?.category} - {article?.readingTime}</p>
+    <h1>{article?.title}</h1>
+    <p class="lede">{article?.description}</p>
+    <div class="article-body">
+      {article?.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <a class="button dark" href="https://streetstyle.maisonlooks.com/?utm_source=hoovault&utm_medium=article&utm_campaign=guide" rel="nofollow sponsored">Shop MaisonLooks</a>
+  </article>
+</BaseLayout>

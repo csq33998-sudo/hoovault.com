@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductCard from "@/components/ProductCard.astro";
+import { categories } from "@/data/categories";
+import { getProductsByCategory } from "@/data/products";
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+  }));
+}
+
+const category = categories.find((item) => item.slug === Astro.params.slug);
+const products = getProductsByCategory(Astro.params.slug ?? "");
+---
+
+<BaseLayout title={`${category?.name ?? "Category"} Finds | Hoobuy Spreadsheet`} description={category ? `Browse ${category.name} MaisonLooks finds in the Hoobuy spreadsheet. ${category.description}` : "Browse curated MaisonLooks streetwear finds in the Hoobuy spreadsheet."}>
+  <section class="page-title">
+    <p class="eyebrow">Hoobuy Spreadsheet Category</p>
+    <h1>{category?.name} MaisonLooks finds</h1>
+    <p>{category?.description}</p>
+  </section>
+
+  <section class="product-grid wide">
+    {products.map((product) => <ProductCard product={product} />)}
+  </section>
+</BaseLayout>

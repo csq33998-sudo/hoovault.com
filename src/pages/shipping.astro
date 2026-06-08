@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
+import { articles } from "@/data/articles";
+
+const shippingArticles = articles.filter((article) =>
+  ["Shipping", "Tracking", "Returns"].includes(article.category),
+);
+---
+
+<BaseLayout title="Shipping Guide | Hoobuy Spreadsheet MaisonLooks Orders" description="Hoobuy spreadsheet shipping guide for MaisonLooks shoppers, covering delivery timelines, parcel tracking, shipping methods, returns, and packing choices.">
+  <section class="page-title">
+    <p class="eyebrow">Shipping Guide</p>
+    <h1>Shipping and tracking for MaisonLooks orders</h1>
+    <p>Practical shipping notes rewritten for MaisonLooks shoppers: delivery timelines, parcel tracking, shipping methods, return records, and packing choices.</p>
+  </section>
+
+  <section class="article-grid">
+    {shippingArticles.map((article) => <ArticleCard article={article} />)}
+  </section>
+</BaseLayout>

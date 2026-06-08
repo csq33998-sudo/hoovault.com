@@ -1,0 +1,28 @@
+---
+import { getProductById, products } from "@/data/products";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { id: product.id },
+  }));
+}
+
+const product = getProductById(Astro.params.id ?? "");
+const destination = product?.shopPath ?? "https://streetstyle.maisonlooks.com/?utm_source=hoovault&utm_medium=go&utm_campaign=unknown";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    <title>Opening MaisonLooks</title>
+  </head>
+  <body>
+    <p>Opening <a href={destination}>MaisonLooks</a>...</p>
+    <script define:vars={{ destination }}>
+      window.location.replace(destination);
+    </script>
+  </body>
+</html>

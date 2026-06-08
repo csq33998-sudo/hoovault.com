@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Product image placeholder</title>
+  <desc id="desc">A simple placeholder for a product image that could not load.</desc>
+  <rect width="900" height="900" fill="#eaf5ee"/>
+  <rect x="190" y="230" width="520" height="420" rx="28" fill="#ffffff" stroke="#b8d8c4" stroke-width="10"/>
+  <circle cx="330" cy="370" r="60" fill="#16a34a" opacity="0.18"/>
+  <path d="M235 585l155-155 105 105 70-70 100 120z" fill="#16a34a" opacity="0.22"/>
+  <text x="450" y="715" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#087536">Product Image</text>
+</svg>

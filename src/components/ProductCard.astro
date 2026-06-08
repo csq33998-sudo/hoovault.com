@@ -1,0 +1,35 @@
+---
+import type { Product } from "@/data/products";
+import { getCategoryBySlug } from "@/data/categories";
+
+type Props = {
+  product: Product;
+};
+
+const { product } = Astro.props;
+const category = getCategoryBySlug(product.category);
+const storeCategorySlug = category?.storeSlug ?? product.category;
+const categoryLabel = category?.name ?? product.category;
+const categoryUrl = `https://streetstyle.maisonlooks.com/en/search?q=${encodeURIComponent(storeCategorySlug)}`;
+---
+
+<article class="product-card" id={product.id}>
+  <a href={categoryUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={`View ${product.title} category at MaisonLooks`}>
+    <img src={product.image} alt={product.title} loading="lazy" width="900" height="900" onerror="this.onerror=null;this.src='/product-placeholder.svg';" />
+  </a>
+  <div class="product-body">
+    <div class="product-meta">
+      <a href={categoryUrl} target="_blank" rel="noopener noreferrer nofollow sponsored">{categoryLabel}</a>
+      <span class="price">${product.price}</span>
+    </div>
+    <h3><a href={categoryUrl} target="_blank" rel="noopener noreferrer nofollow sponsored">{product.title}</a></h3>
+    <p>{product.note}</p>
+    <div class="tag-row">
+      {product.tags.map((tag) => <span>{tag}</span>)}
+    </div>
+    <div class="product-actions">
+      <a class="button dark" href={categoryUrl} target="_blank" rel="noopener noreferrer nofollow sponsored">View Product</a>
+      <span>{product.rating}/5</span>
+    </div>
+  </div>
+</article>

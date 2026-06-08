@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
+import { articles } from "@/data/articles";
+
+const shoppingArticles = articles.filter((article) =>
+  ["Buying Guide", "Alerts", "Returns", "QC", "Research", "Wishlist", "Tracking"].includes(article.category),
+);
+---
+
+<BaseLayout title="Shopping Guide | Hoobuy Spreadsheet MaisonLooks Finds" description="Use the Hoobuy spreadsheet shopping guide to compare MaisonLooks products, check quality, track orders, set alerts, manage returns, and build a cleaner wishlist.">
+  <section class="page-title">
+    <p class="eyebrow">Shopping Guide</p>
+    <h1>Compare and track MaisonLooks finds</h1>
+    <p>Guides inspired by spreadsheet-shopping workflows, rewritten for MaisonLooks shoppers: compare products, check quality, track orders, set alerts, manage returns, and keep a cleaner wishlist.</p>
+  </section>
+
+  <section class="article-grid">
+    {shoppingArticles.map((article) => <ArticleCard article={article} />)}
+  </section>
+</BaseLayout>
